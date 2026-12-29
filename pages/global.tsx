@@ -3,10 +3,12 @@ import { VermintideTheme, createGlobalStyle } from 'styled-components';
 
 const GlobalStyles = createGlobalStyle<{ theme: VermintideTheme }>`
   ${normalize}
+
   html, body {
     padding: 0;
     margin: 0;
-    font-family: 'Helvetica', sans-serif;
+    font-family: ${({ theme }) => theme.fontBody};
+    overflow-x: hidden;
   }
 
   a {
@@ -18,20 +20,41 @@ const GlobalStyles = createGlobalStyle<{ theme: VermintideTheme }>`
     box-sizing: border-box;
   }
 
-  body {
-    background: ${({ theme }) => theme.secondary};
+  ::selection {
+    background: ${({ theme }) => theme.accent};
     color: ${({ theme }) => theme.primary};
   }
 
-  .yt-lite {
-    border-radius: 10px;
-    width: 330px;
-    height: 185px;
+  body {
+    background-color: ${({ theme }) => theme.secondary};
+    color: ${({ theme }) => theme.primary};
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    @media (min-width: 768px) {
-      width: 583px;
-      height: 328px;
-    }
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: ${({ theme }) => theme.primary};
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: ${({ theme }) => theme.accent};
+    border: 2px solid ${({ theme }) => theme.primary};
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: ${({ theme }) => theme.secondary};
+  }
+
+  .yt-lite {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: 0;
+    background-color: ${({ theme }) => theme.primary};
   }
 `;
 

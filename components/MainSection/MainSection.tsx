@@ -1,7 +1,8 @@
 import styled from 'styled-components';
 
-const MainSection = styled.div`
-  padding: 5rem 0;
+const MainSection = styled.main`
+  padding: 5.5rem 1rem 3rem;
+  width: 100%;
   flex: 1;
   display: flex;
   flex-direction: column;

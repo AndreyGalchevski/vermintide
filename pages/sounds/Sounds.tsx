@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { styled } from 'styled-components';
 
-import { Container, Head, MainSection } from '../../components';
+import { Container, Head, MainSection, Marquee, PageBanner } from '../../components';
 import { albums } from '../../data';
 
 export default function Sounds() {
@@ -13,10 +13,11 @@ export default function Sounds() {
         pageDescription="Official music streams and downloads by Vermintide"
       />
       <MainSection>
+        <PageBanner title="Sounds" tagline="Streams • Downloads • Filth" />
         <SoundsContainer>
           {albums.map(({ name, artworkURL, streamingURL, purchaseURL }) => (
             <AlbumContainer key={name}>
-              <h2>{name}</h2>
+              <AlbumTitle>{name}</AlbumTitle>
               <AlbumRow>
                 <AlbumImage src={artworkURL} alt={`${name} artwork`} />
                 <AlbumIFrame
@@ -27,88 +28,137 @@ export default function Sounds() {
                   allowFullScreen={false}
                 />
               </AlbumRow>
-              <div style={{ display: 'flex' }}>
-                <PurchaseButton href={purchaseURL} target="_blank">
-                  Buy
+              <ButtonRow>
+                <PurchaseButton href={purchaseURL} target="_blank" rel="noreferrer">
+                  Buy on Bandcamp ↗
                 </PurchaseButton>
                 <WordsButton href={{ pathname: '/words', search: `album=${name}` }}>
-                  Words
+                  Read Words
                 </WordsButton>
-              </div>
+              </ButtonRow>
             </AlbumContainer>
           ))}
         </SoundsContainer>
       </MainSection>
+      <Marquee />
     </Container>
   );
 }
 
 const SoundsContainer = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  margin: 30px 15px;
+  gap: 2.75rem;
+  width: 100%;
+  max-width: 1040px;
+  padding: 0 0.5rem 2rem;
 `;
 
-const AlbumContainer = styled.div`
+const AlbumContainer = styled.article`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 8px;
+  width: 100%;
+  padding: 1.5rem;
+  background-color: ${({ theme }) => theme.primary};
+  border: 4px solid ${({ theme }) => theme.white};
+  outline: 4px solid ${({ theme }) => theme.primary};
+  box-shadow: 10px 10px 0 ${({ theme }) => theme.primary};
+
+  @media (min-width: ${({ theme }) => theme.mobile}) {
+    padding: 2rem;
+  }
+`;
+
+const AlbumTitle = styled.h2`
+  margin: 0 0 1.25rem;
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: ${({ theme }) => theme.accent};
+  text-shadow: 3px 3px 0 ${({ theme }) => theme.secondary};
 `;
 
 const AlbumRow = styled.div`
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
 
   @media (min-width: ${({ theme }) => theme.mobile}) {
     flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
   }
 `;
 
 const AlbumImage = styled.img`
-  width: 330px;
-  height: 330px;
-  margin-bottom: 10px;
-
-  border-radius: ${({ theme }) => theme.borderRadius};
-
-  @media (min-width: ${({ theme }) => theme.mobile}) {
-    width: 467px;
-    height: 467px;
-    margin-right: 10px;
-  }
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 4px solid ${({ theme }) => theme.secondary};
 `;
 
 const AlbumIFrame = styled.iframe`
-  width: 330px;
-  height: 530px;
-  margin-bottom: 10px;
-
-  border-radius: ${({ theme }) => theme.borderRadius};
+  width: 100%;
+  max-width: 440px;
+  min-height: 440px;
+  border: 4px solid ${({ theme }) => theme.accent};
+  background-color: #121212;
 
   @media (min-width: ${({ theme }) => theme.mobile}) {
-    width: 467px;
-    height: 467px;
+    min-height: 440px;
   }
 `;
 
+const ButtonRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+`;
+
 const PurchaseButton = styled(Link)`
-  background-color: ${({ theme }) => theme.primary};
-  color: ${({ theme }) => theme.secondary};
-  padding: 16px 26px;
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: ${({ theme }) => theme.accent};
+  color: ${({ theme }) => theme.primary};
+  padding: 0.85rem 1.6rem;
+  border: 3px solid ${({ theme }) => theme.white};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.secondary};
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
   &:hover {
-    color: ${({ theme }) => theme.accent};
+    transform: translate(-3px, -3px) rotate(-1.5deg);
+    box-shadow: 8px 8px 0 ${({ theme }) => theme.secondary};
   }
 `;
 
 const WordsButton = styled(Link)`
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   background-color: ${({ theme }) => theme.secondary};
   color: ${({ theme }) => theme.primary};
-  padding: 16px 26px;
-  box-shadow: ${({ theme }) => `inset 0px 0px 0px 1px ${theme.primary}`};
+  padding: 0.85rem 1.6rem;
+  border: 3px solid ${({ theme }) => theme.white};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.accent};
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
   &:hover {
-    color: ${({ theme }) => theme.accent};
+    transform: translate(-3px, -3px) rotate(1.5deg);
+    box-shadow: 8px 8px 0 ${({ theme }) => theme.accent};
   }
 `;

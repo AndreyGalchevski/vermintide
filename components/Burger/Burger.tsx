@@ -12,54 +12,64 @@ export default function Burger({ open, setOpen }: Props) {
   return (
     <>
       <Navbar />
-      <StyledBurger open={open} onClick={() => setOpen(!open)} aria-label="Side menu button">
-        <Line open={open} aria-hidden="true" />
-        <Line open={open} aria-hidden="true" />
-        <Line open={open} aria-hidden="true" />
+      <StyledBurger $open={open} onClick={() => setOpen(!open)} aria-label="Side menu button">
+        <Line $open={open} aria-hidden="true" />
+        <Line $open={open} aria-hidden="true" />
+        <Line $open={open} aria-hidden="true" />
       </StyledBurger>
     </>
   );
 }
 
-const StyledBurger = styled.button<{ open: boolean }>`
-  position: absolute;
-  top: 5%;
-  left: 2rem;
+const StyledBurger = styled.button<{ $open: boolean }>`
+  position: fixed;
+  top: 12px;
+  left: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  width: 2rem;
-  height: 2rem;
-  background: transparent;
-  border: none;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  background: ${({ theme, $open }) => ($open ? theme.secondary : theme.accent)};
+  border: 3px solid ${({ theme }) => theme.primary};
+  box-shadow: 3px 3px 0 ${({ theme, $open }) => ($open ? theme.accent : theme.secondary)};
   cursor: pointer;
-  padding: 0;
-  z-index: 10;
+  z-index: 70;
+  transition: transform 0.12s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+  }
 
   &:focus {
     outline: none;
   }
+
+  @media (min-width: ${({ theme }) => theme.small}) {
+    display: none;
+  }
 `;
 
-const Line = styled.div<{ open: boolean }>`
-  width: 2rem;
-  height: 0.25rem;
-  background: ${({ theme, open }) => (open ? theme.secondary : theme.primary)};
-  border-radius: 10px;
-  transition: all 0.3s linear;
+const Line = styled.div<{ $open: boolean }>`
+  width: 24px;
+  height: 4px;
+  background: ${({ theme }) => theme.primary};
+  transition: all 0.2s ease;
   position: relative;
-  transform-origin: 1px;
+  transform-origin: center;
 
-  :first-child {
-    transform: ${({ open }) => (open ? 'rotate(45deg)' : 'rotate(0)')};
+  &:first-child {
+    transform: ${({ $open }) => ($open ? 'translateY(8px) rotate(45deg)' : 'none')};
   }
 
-  :nth-child(2) {
-    opacity: ${({ open }) => (open ? '0' : '1')};
-    transform: ${({ open }) => (open ? 'translateX(20px)' : 'translateX(0)')};
+  &:nth-child(2) {
+    opacity: ${({ $open }) => ($open ? '0' : '1')};
+    transform: ${({ $open }) => ($open ? 'translateX(12px)' : 'none')};
   }
 
-  :nth-child(3) {
-    transform: ${({ open }) => (open ? 'rotate(-45deg)' : 'rotate(0)')};
+  &:nth-child(3) {
+    transform: ${({ $open }) => ($open ? 'translateY(-8px) rotate(-45deg)' : 'none')};
   }
 `;

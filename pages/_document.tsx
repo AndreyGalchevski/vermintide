@@ -9,11 +9,11 @@ const structuredData = {
   description: 'Israeli DeathGrind',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://res.cloudinary.com/dqvimfd8b/image/upload/v1618120314/vermintide/fb-logo.png',
+    url: 'https://res.cloudinary.com/dqvimfd8b/image/upload/v1798555250/vermintide/vermin-pink.webp',
   },
   image: {
     '@type': 'ImageObject',
-    url: 'https://res.cloudinary.com/dqvimfd8b/image/upload/v1682075200/vermintide/og_image.png',
+    url: 'https://res.cloudinary.com/dqvimfd8b/image/upload/v1798555250/vermintide/vermin-pink.webp',
   },
   url: 'https://vermintide.band',
   genre: ['Death Metal', 'Grindcore'],
@@ -91,6 +91,12 @@ class MyDocument extends Document {
     return (
       <Html lang="en">
         <Head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,700;1,700&display=swap"
+            rel="stylesheet"
+          />
           <script
             type="application/ld+json"
             // eslint-disable-next-line react/no-danger

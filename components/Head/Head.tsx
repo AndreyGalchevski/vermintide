@@ -21,9 +21,10 @@ export default function Head({ path, pageTitle, pageDescription }: Props) {
       <meta name="og:site_name" content="Vermintide" />
       <meta name="og:title" content={pageTitle} />
       <meta name="og:description" content={pageDescription} />
+      <meta name="theme-color" content="#ff65c5" />
       <meta
         name="og:image"
-        content="https://res.cloudinary.com/dqvimfd8b/image/upload/v1708280760/vermintide/IMG_20230923_190457_469_4.jpg"
+        content="https://res.cloudinary.com/dqvimfd8b/image/upload/v1798555250/vermintide/vermin-pink.webp"
       />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content={pageTitle} />
