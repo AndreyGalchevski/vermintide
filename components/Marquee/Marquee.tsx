@@ -10,13 +10,19 @@ const tickerItems = [
 ];
 
 export default function Marquee() {
-  const repeated = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
+  const repeated = [0, 1, 2, 3].flatMap((copy) =>
+    tickerItems.map((text, itemIndex) => ({
+      id: `${copy}-${text}`,
+      text,
+      alt: (copy * tickerItems.length + itemIndex) % 2 === 1,
+    })),
+  );
 
   return (
     <MarqueeBar aria-hidden="true">
       <Track>
-        {repeated.map((text, idx) => (
-          <Item key={`${text}-${idx}`} $alt={idx % 2 === 1}>
+        {repeated.map(({ id, text, alt }) => (
+          <Item key={id} $alt={alt}>
             <Separator>✦</Separator>
             <span>{text}</span>
           </Item>

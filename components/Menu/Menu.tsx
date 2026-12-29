@@ -1,10 +1,9 @@
-import { useRouter } from 'next/router';
-import { Dispatch, SetStateAction } from 'react';
-import { styled } from 'styled-components';
 import Link from 'next/link';
-
-import Social from '../Social';
+import { useRouter } from 'next/router';
+import type { Dispatch, SetStateAction } from 'react';
+import { styled } from 'styled-components';
 import ExternalLinkIcon from '../icons/ExternalLinkIcon';
+import Social from '../Social';
 
 const merchandiseShopURL = 'https://vermintide.bandcamp.com/merch';
 

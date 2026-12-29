@@ -10,9 +10,7 @@ const Container = styled.div<{ $plainBg?: boolean }>`
   align-items: center;
   background-color: ${({ theme }) => theme.secondary};
   background-image: ${({ $plainBg }) =>
-    $plainBg
-      ? 'none'
-      : 'radial-gradient(rgba(10, 10, 10, 0.16) 2px, transparent 2px)'};
+    $plainBg ? 'none' : 'radial-gradient(rgba(10, 10, 10, 0.16) 2px, transparent 2px)'};
   background-size: 18px 18px;
 `;
 

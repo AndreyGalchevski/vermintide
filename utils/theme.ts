@@ -1,4 +1,4 @@
-import { VermintideTheme } from 'styled-components';
+import type { VermintideTheme } from 'styled-components';
 
 const theme: VermintideTheme = {
   primary: '#0a0a0a',

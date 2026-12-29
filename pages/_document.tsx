@@ -1,4 +1,4 @@
-import Document, { DocumentContext, Html, Head, Main, NextScript } from 'next/document';
+import Document, { type DocumentContext, Head, Html, Main, NextScript } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
 
 const structuredData = {
@@ -87,7 +87,7 @@ class MyDocument extends Document {
     }
   }
 
-  render(): JSX.Element {
+  render() {
     return (
       <Html lang="en">
         <Head>
@@ -99,7 +99,7 @@ class MyDocument extends Document {
           />
           <script
             type="application/ld+json"
-            // eslint-disable-next-line react/no-danger
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
         </Head>

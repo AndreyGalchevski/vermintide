@@ -1,7 +1,8 @@
-import { FunctionComponent, SVGProps } from 'react';
+import type { FunctionComponent, SVGProps } from 'react';
 
 const InstagramIcon: FunctionComponent<SVGProps<SVGPathElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+    <title>Instagram</title>
     <path
       width={35}
       height={35}

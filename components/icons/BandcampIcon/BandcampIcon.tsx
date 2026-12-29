@@ -1,7 +1,8 @@
-import { FunctionComponent, SVGProps } from 'react';
+import type { FunctionComponent, SVGProps } from 'react';
 
 const BandcampIcon: FunctionComponent<SVGProps<SVGPathElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <title>Bandcamp</title>
     <path
       width={35}
       height={35}

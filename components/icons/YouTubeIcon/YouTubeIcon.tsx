@@ -1,7 +1,8 @@
-import { FunctionComponent, SVGProps } from 'react';
+import type { FunctionComponent, SVGProps } from 'react';
 
 const YouTubeIcon: FunctionComponent<SVGProps<SVGPathElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+    <title>YouTube</title>
     <path
       width={35}
       height={35}

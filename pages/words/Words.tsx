@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import Select, { SingleValue, Options, StylesConfig } from 'react-select';
 import { useRouter } from 'next/router';
+import { useState } from 'react';
+import Select, { type Options, type SingleValue, type StylesConfig } from 'react-select';
 import { styled } from 'styled-components';
 
 import {
-  Head,
-  Container,
-  MainSection,
   Card,
+  Container,
+  Head,
+  MainSection,
+  Marquee,
   MasonryBrick,
   MasonryLayout,
-  Marquee,
   PageBanner,
 } from '../../components';
 import { albums } from '../../data';
-import { AlbumName } from '../../data/albums';
+import type { AlbumName } from '../../data/albums';
 import theme from '../../utils/theme';
 
 export interface AlbumOption {
@@ -140,7 +140,7 @@ const Content = styled.pre`
   color: ${({ theme }) => theme.white};
 `;
 
-const selectStyles: StylesConfig<AlbumOption> = {
+const selectStyles: StylesConfig<AlbumOption, false> = {
   control: (base) => ({
     ...base,
     backgroundColor: theme.primary,

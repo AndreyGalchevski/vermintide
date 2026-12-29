@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
 
-import { Head, Social, Container, MainSection, Marquee } from '../components';
+import { Container, Head, MainSection, Marquee, Social } from '../components';
 import pinkLogo from '../public/vermin-pink.webp';
 
 export default function Home() {
@@ -119,19 +119,16 @@ const ActionButton = styled(Link)<{ $variant: 'lime' | 'dark' | 'white' }>`
     if ($variant === 'white') return theme.white;
     return theme.primary;
   }};
-  color: ${({ theme, $variant }) =>
-    $variant === 'dark' ? theme.white : theme.primary};
+  color: ${({ theme, $variant }) => ($variant === 'dark' ? theme.white : theme.primary)};
   box-shadow: 6px 6px 0
-    ${({ theme, $variant }) =>
-      $variant === 'dark' ? theme.accent : theme.primary};
+    ${({ theme, $variant }) => ($variant === 'dark' ? theme.accent : theme.primary)};
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease,
     color 0.12s ease;
 
   &:hover {
     background-color: ${({ theme, $variant }) =>
       $variant === 'lime' ? theme.primary : theme.accent};
-    color: ${({ theme, $variant }) =>
-      $variant === 'lime' ? theme.accent : theme.primary};
+    color: ${({ theme, $variant }) => ($variant === 'lime' ? theme.accent : theme.primary)};
     transform: translate(-3px, -3px) rotate(-1.5deg);
     box-shadow: 9px 9px 0 ${({ theme }) => theme.primary};
   }

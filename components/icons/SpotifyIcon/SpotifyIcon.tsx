@@ -1,7 +1,8 @@
-import { FunctionComponent, SVGProps } from 'react';
+import type { FunctionComponent, SVGProps } from 'react';
 
 const SpotifyIcon: FunctionComponent<SVGProps<SVGPathElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
+    <title>Spotify</title>
     <path
       width={35}
       height={35}

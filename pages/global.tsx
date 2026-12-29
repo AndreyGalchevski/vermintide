@@ -1,5 +1,5 @@
+import { createGlobalStyle, type VermintideTheme } from 'styled-components';
 import { normalize } from 'styled-normalize';
-import { VermintideTheme, createGlobalStyle } from 'styled-components';
 
 const GlobalStyles = createGlobalStyle<{ theme: VermintideTheme }>`
   ${normalize}

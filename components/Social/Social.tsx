@@ -1,4 +1,4 @@
-import { FunctionComponent, SVGProps } from 'react';
+import type { FunctionComponent, SVGProps } from 'react';
 import styled from 'styled-components';
 
 import BandcampIcon from '../icons/BandcampIcon';
@@ -84,8 +84,7 @@ const SocialButton = styled.a<{ $variant: 'dark' | 'light'; $tilt: number; $icon
   background-color: ${({ theme, $variant }) =>
     $variant === 'dark' ? theme.primary : theme.secondary};
   color: ${({ theme, $variant }) => ($variant === 'dark' ? theme.white : theme.primary)};
-  border: 3px solid ${({ theme, $variant }) =>
-    $variant === 'dark' ? theme.white : theme.accent};
+  border: 3px solid ${({ theme, $variant }) => ($variant === 'dark' ? theme.white : theme.accent)};
   box-shadow: 5px 5px 0
     ${({ theme, $variant }) => ($variant === 'dark' ? theme.accent : theme.white)};
   transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease,

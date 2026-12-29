@@ -1,4 +1,4 @@
-import MasonryLayout from "./MasonryLayout";
-import MasonryBrick from "./MasonryBrick";
+import MasonryBrick from './MasonryBrick';
+import MasonryLayout from './MasonryLayout';
 
-export { MasonryLayout, MasonryBrick };
+export { MasonryBrick, MasonryLayout };

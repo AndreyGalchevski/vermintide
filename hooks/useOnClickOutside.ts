@@ -1,12 +1,9 @@
-import { useEffect, MutableRefObject } from 'react';
+import { type RefObject, useEffect } from 'react';
 
-const useOnClickOutside = (
-  ref: MutableRefObject<HTMLDivElement | null>,
-  handler: () => void,
-): void => {
+const useOnClickOutside = (ref: RefObject<HTMLDivElement | null>, handler: () => void): void => {
   useEffect(() => {
-    const listener = (event: any) => {
-      if (!ref.current || ref.current.contains(event.target)) {
+    const listener = (event: MouseEvent) => {
+      if (!ref.current || !(event.target instanceof Node) || ref.current.contains(event.target)) {
         return;
       }
       handler();

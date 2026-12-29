@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { styled } from 'styled-components';
 
 import {
-  Head,
-  Container,
-  MainSection,
   Card,
+  Container,
+  Head,
+  MainSection,
+  Marquee,
   MasonryBrick,
   MasonryLayout,
-  Marquee,
   PageBanner,
 } from '../../components';
 import { events } from '../../data';
